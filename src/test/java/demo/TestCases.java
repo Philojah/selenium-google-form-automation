@@ -70,6 +70,13 @@ public class TestCases {
         Assert.assertTrue(wrapperObj.EnterText(driver,textBox2,practice),"Not able to Enter text in text Box 2");
         System.out.println(textBox2.getText());
 
+        //Entering YOE
+        WebElement yoe = driver.findElement(By.xpath("//div[@data-value='0 - 2']"));
+        Assert.assertTrue(wrapperObj.ClickElement(driver,yoe), "Not able to select YOE");
+
+
+
+
         //Entering Skillset
         WebElement CheckboxJava = driver.findElement(By.xpath("//div[@role='checkbox' and @data-answer-value='Java']"));
         WebElement CheckBoxSelenium = driver.findElement(By.xpath("//div[@role='checkbox' and @data-answer-value='Selenium']"));

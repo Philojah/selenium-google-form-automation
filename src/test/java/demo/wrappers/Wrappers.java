@@ -117,9 +117,8 @@ public class Wrappers {
      }
 
      public String getEpochTime(){
-        long epoch = System.currentTimeMillis()/1000;
-        String date = new java.text.SimpleDateFormat("MM/dd/yyyy HH:mm:ss").format(new java.util.Date (epoch*1000));
-        return date;
+        long epoch = System.currentTimeMillis()/1000;        
+        return String.valueOf(epoch);
      }
     }
 
