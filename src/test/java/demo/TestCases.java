@@ -91,24 +91,22 @@ public class TestCases {
         Assert.assertTrue(wrapperObj.ClickElement(driver,Salutation), "Not able to open Salutation");
         Thread.sleep(3000);       
         WebElement salumrs = driver.findElement(By.xpath("//div[@role='presentation']//div[@role='option' and @data-value='Mrs']"));
-        Assert.assertTrue(wrapperObj.ClickElement(driver,salumrs), "Not able to select MRS");       
+        Assert.assertTrue(wrapperObj.ClickElement(driver,salumrs), "Not able to select MRS");   
+        System.out.println(salumrs.getText());
+        Thread.sleep(3000);
+        
 
         //Entering Date
         WebElement Date= driver.findElement(By.xpath("//input[@type='date']"));
         String dateText=wrapperObj.DatePicker(driver,7);
         Assert.assertTrue(wrapperObj.EnterText(driver,Date,dateText), "Not able to enter Date");
 
-        //Entering Time
-        String time[] = wrapperObj.TimePicker(driver);
+        //Entering Time        
         WebElement hour= driver.findElement(By.xpath("//input[@aria-label='Hour']"));
-        WebElement minutes= driver.findElement(By.xpath("//input[@aria-label='Minute']"));
-        //WebElement ampmDropdown = driver.findElement(By.xpath("//div[@role='listbox' and @aria-label='AM or PM']"));        
+        WebElement minutes= driver.findElement(By.xpath("//input[@aria-label='Minute']"));             
         Assert.assertTrue(wrapperObj.EnterText(driver,hour,"07"), "Not able to enter Hours");
         Assert.assertTrue(wrapperObj.EnterText(driver,minutes,"30"), "Not able to enter Minutes");   
-        //Assert.assertTrue(wrapperObj.ClickElement(driver,ampmDropdown), "Not able to Open the DropDown"); 
-        //Thread.sleep(3000);  
-        //WebElement am= driver.findElement(By.xpath("//div[@data-value='AM']"));
-        //Assert.assertTrue(wrapperObj.ClickElement(driver,am), "Not able to select AM");  
+        
         
         //Submitting
         WebElement submit=driver.findElement(By.xpath("//span[contains(text(),'Submit')]"));
@@ -118,8 +116,7 @@ public class TestCases {
 
         Thread.sleep(3000);
         WebElement Message=driver.findElement(By.xpath("//div[@role='heading']/following-sibling::div"));
-        String thanksText=Message.getText();
-        System.out.println(Message.getText());  
+        String thanksText=Message.getText();         
         Assert.assertTrue(thanksText.contains("Thanks for your response"),"Form Submission not successful");
         System.out.println(Message.getText());  
         
