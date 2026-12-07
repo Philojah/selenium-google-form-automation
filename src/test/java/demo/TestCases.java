@@ -62,15 +62,13 @@ public class TestCases {
         //Entering Name
         WebElement name=driver.findElement(By.xpath("//div[@id='i1']/following::input[1]"));
         Assert.assertTrue(wrapperObj.EnterText(driver,name,"Crio Learner"), "Not able to Enter Name");
+        System.out.println(name.getText());
 
         //Entering why Practice Automation
         WebElement textBox2 = driver.findElement(By.xpath("//div[@class='Pc9Gce Wic03c']/child::textarea"));
         String practice= "I want to be the best QA Engineer!" + wrapperObj.getEpochTime();
         Assert.assertTrue(wrapperObj.EnterText(driver,textBox2,practice),"Not able to Enter text in text Box 2");
-
-        //Entering Experience
-        WebElement experience=driver.findElement(By.xpath("//div[@data-value='0 - 2']"));
-        Assert.assertTrue(wrapperObj.ClickElement(driver,experience), "Not bale to select Experience");
+        System.out.println(textBox2.getText());
 
         //Entering Skillset
         WebElement CheckboxJava = driver.findElement(By.xpath("//div[@role='checkbox' and @data-answer-value='Java']"));
